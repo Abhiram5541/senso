@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/shell/legal-page";
+import { LEGAL_ENTITY, REGISTERED_ADDRESS } from "@/lib/contact";
 
 export const metadata: Metadata = { title: "Privacy" };
 
@@ -186,6 +187,26 @@ export default function PrivacyPage() {
           ),
         },
         {
+          heading: "Cookies and device storage",
+          body: (
+            <>
+              <p>
+                SENSO sets one cookie. <code className="font-num text-[0.9em]">so_session</code>{" "}
+                carries the signed session of a user who has signed in. It is first-party,
+                HttpOnly, Secure and SameSite, and it is strictly necessary — without it there
+                is no way to stay signed in. It is not used for advertising, profiling or
+                tracking across other sites.
+              </p>
+              <p>
+                SENSO writes nothing to localStorage or sessionStorage, and embeds no
+                third-party analytics, advertising or tag-management script. No third party
+                places, reads or recognises cookies or similar technology on your device or
+                browser through this site.
+              </p>
+            </>
+          ),
+        },
+        {
           heading: "Limited Use",
           body: (
             <p>
@@ -265,6 +286,33 @@ export default function PrivacyPage() {
                 from the API, or removed if the API no longer returns it, which is how SENSO
                 learns that a video has been deleted or made private by its owner.
               </p>
+            </>
+          ),
+        },
+        {
+          heading: "Who we are, and how to reach us",
+          body: (
+            <>
+              <p>
+                SENSO is operated by {LEGAL_ENTITY}.
+              </p>
+              <p>
+                General enquiries:{" "}
+                <a href="mailto:contact@5mcollective.com" className="rounded font-medium text-brand-ink underline underline-offset-2">
+                  contact@5mcollective.com
+                </a>
+                . Privacy, correction and deletion requests:{" "}
+                <a href="mailto:privacy@senso360.com" className="rounded font-medium text-brand-ink underline underline-offset-2">
+                  privacy@senso360.com
+                </a>
+                .
+              </p>
+              {REGISTERED_ADDRESS.length > 0 && (
+                <p>
+                  Registered office:{" "}
+                  {REGISTERED_ADDRESS.join(", ")}
+                </p>
+              )}
             </>
           ),
         },

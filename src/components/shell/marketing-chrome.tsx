@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/class-names";
 import { Wordmark } from "@/components/shell/logo";
+import { CONTACT_EMAIL, LEGAL_ENTITY, PRIVACY_EMAIL, REGISTERED_ADDRESS } from "@/lib/contact";
 
 /*
  * The homepage is written for marketers, agencies and the people who sign the
@@ -84,6 +85,30 @@ export function MarketingChrome({ children }: { children: React.ReactNode }) {
                 Influencer intelligence built on official platform APIs, authorized creator
                 connections and permitted public research.
               </p>
+              {/* Contact information, published rather than buried: YouTube API
+                  Services Developer Policy III.A.2i requires an API Client to
+                  provide it, and a footer is where a person looks for it. */}
+              <address className="space-y-1 text-sm not-italic leading-5 text-ink-subtle">
+                <p className="text-ink-muted">{LEGAL_ENTITY}</p>
+                {REGISTERED_ADDRESS.length > 0 && (
+                  <p>{REGISTERED_ADDRESS.join(", ")}</p>
+                )}
+                <p>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="rounded underline underline-offset-2 hover:text-ink-muted"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  {" · "}
+                  <a
+                    href={`mailto:${PRIVACY_EMAIL}`}
+                    className="rounded underline underline-offset-2 hover:text-ink-muted"
+                  >
+                    {PRIVACY_EMAIL}
+                  </a>
+                </p>
+              </address>
             </div>
             <div className="grid grid-cols-2 gap-x-14 gap-y-6 text-base sm:grid-cols-3">
               <FooterGroup
