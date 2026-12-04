@@ -14,16 +14,16 @@
 | My Project (arctic-rite-512310-p9) | 41910940256 | not enabled | Desktop client "5MC desktop" |
 | *unidentified* | **768224189551** | unknown — **this account cannot access the project** | `768224189551-dr2o3df…` sits in local `.env.local` |
 
-Two things to settle before sending:
+Decided 4 Dec:
 
-1. **768224189551.** Its OAuth client is in this repo's `.env.local`, so a developer
-   has been running SENSO against a project the company account cannot even open.
-   Identify it (whose account?) and either disclose it or delete the client and the
-   env entry. Replying "one project" while that client exists is the kind of thing
-   that gets found later.
-2. **Registered address** for the contact block — the entity name is confirmed
-   (5M COLLECTIVE SERVICES PRIVATE LIMITED, from Meta business verification, 25 Nov)
-   but no postal address is recorded anywhere in the repo.
+- **768224189551 is not ours to disclose.** Stale credentials that were never used
+  against SENSO, so the answer to III.D.1c is a single project. The `.env.local` entry
+  should still be removed — it is left in place here rather than edited, because
+  deleting a credential out of a working dev environment is the owner's call.
+- **The reply goes after PR #1 is merged and deployed**, so it can link a live privacy
+  policy and a live contact block rather than promise them.
+
+Still open: the **registered postal address** for `REGISTERED_ADDRESS`.
 
 ---
 
@@ -41,14 +41,10 @@ OAuth client the application runs on, and it is the only project through which S
 calls the YouTube Data API.
 
 For completeness, our company holds one other project with the YouTube Data API
-enabled: **288596108127 (project id `mcollective`)**. It belongs to a separate product
-and is not part of the SENSO API Client; its current usage is roughly 25 calls a day.
-[If unused: We are disabling the API on that project. / If used: it will be submitted
-separately as its own API Client.]
-
-[OPTIONAL, only if 768224189551 is ours:
-A third project, **768224189551**, holds an OAuth client that was used during early
-development. It carries no production traffic; the client has been deleted.]
+enabled: **288596108127** (project id `mcollective`). It belongs to a separate product,
+is not part of the SENSO API Client, and currently makes roughly 25 calls a day. If you
+would prefer it reviewed as its own API Client we will submit it separately; otherwise
+we will disable the API on that project.
 
 **III.A.2g — Privacy policy does not disclose device storage and access**
 
@@ -132,10 +128,13 @@ changing three things:
 If, after these changes, you consider any remaining figure non-compliant, tell us which
 and we will remove it. We would rather be told now than discover it at the next review.
 
-**Timing**
+**Where to check**
 
-[DATE] for the privacy policy and contact information, [DATE] for the product changes.
-We will reply here as each lands.
+The updated privacy policy, including the cookies and device-storage disclosure and the
+contact information, is live at https://senso360.com/privacy. Contact details also
+appear in the footer of every page.
+
+The product changes above are deployed. [Confirm before sending that this is true.]
 
 Thank you,
 Rahul Vithala
