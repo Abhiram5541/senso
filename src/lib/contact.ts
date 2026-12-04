@@ -14,11 +14,14 @@ export const LEGAL_ENTITY = "5M COLLECTIVE SERVICES PRIVATE LIMITED";
 /**
  * The registered office address, one line per line.
  *
- * TODO(contact): fill this in from the certificate of incorporation. Until it
- * is set, every surface omits the address block rather than printing a
- * placeholder — a made-up address on a compliance page is worse than none.
+ * Rendered joined by commas, and omitted entirely while empty: a made-up
+ * address on a compliance page is worse than none.
  */
-export const REGISTERED_ADDRESS: readonly string[] = [];
+export const REGISTERED_ADDRESS: readonly string[] = [
+  "Sri Sahithi Vidya Petals, 105",
+  "C9XJ+576, Street Number 1, Patrika Nagar",
+  "HITEC City, Hyderabad, Telangana 500081",
+];
 
 /** General enquiries. */
 export const CONTACT_EMAIL = "contact@5mcollective.com";

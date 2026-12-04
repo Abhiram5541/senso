@@ -23,8 +23,6 @@ Decided 4 Dec:
 - **The reply goes after PR #1 is merged and deployed**, so it can link a live privacy
   policy and a live contact block rather than promise them.
 
-Still open: the **registered postal address** for `REGISTERED_ADDRESS`.
-
 ---
 
 ## Reply body
@@ -67,7 +65,8 @@ Accepted. Contact information is being published in the public site footer and i
 privacy policy, reachable without signing in:
 
 - Legal entity: 5M COLLECTIVE SERVICES PRIVATE LIMITED
-- Registered address: [POSTAL ADDRESS]
+- Registered office: Sri Sahithi Vidya Petals, 105, C9XJ+576, Street Number 1,
+  Patrika Nagar, HITEC City, Hyderabad, Telangana 500081
 - General contact: contact@5mcollective.com
 - Privacy and data requests: privacy@senso360.com
 
