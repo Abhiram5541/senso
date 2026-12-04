@@ -40,6 +40,7 @@ import {
   InsightFeed,
 } from "@/components/intelligence/insight";
 import { SensoMark } from "@/components/shell/logo";
+import { DerivedNote } from "@/components/intelligence/score";
 import {
   CardHead,
   RoundLink,
@@ -163,6 +164,7 @@ export default async function DashboardPage() {
                             </span>
                             <span>{pluralise(scored, "scored")}</span>
                           </div>
+                          <DerivedNote className="mt-4 text-ink/70" />
                         </div>
                       </PanelBody>
                     </Panel>
@@ -176,8 +178,9 @@ export default async function DashboardPage() {
                           <p className="mt-1 font-num text-stat-lg font-bold leading-none text-ink">
                             {formatPercent(portfolio.medianEngagement)}
                           </p>
+                          <DerivedNote className="mt-1.5" />
                         </div>
-                        <Badge tone="positive">observed</Badge>
+                        <Badge tone="neutral">calculated</Badge>
                       </PanelBody>
                     </Panel>
                   </div>
@@ -381,6 +384,7 @@ export default async function DashboardPage() {
                           : "all scored"}
                       </Badge>
                     </div>
+                    <DerivedNote className="mt-2" />
                     <div className="mt-5 rounded-lg bg-sunken p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>

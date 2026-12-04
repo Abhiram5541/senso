@@ -357,13 +357,9 @@ export default async function CreatorOverviewPage() {
                         </span>
                       </span>
                       <span className="hidden shrink-0 text-right sm:block">
-                        <span className="label-caps-sm block text-ink-subtle">
-                          Vs median
-                        </span>
+                        <span className="label-caps-sm block text-ink-subtle">Likes</span>
                         <span className="font-num text-base text-ink">
-                          {item.performanceIndex === null
-                            ? NO_VALUE
-                            : `${item.performanceIndex.toFixed(1)}×`}
+                          {item.likes === null ? NO_VALUE : formatCompact(item.likes)}
                         </span>
                       </span>
                     </li>

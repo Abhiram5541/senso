@@ -24,7 +24,7 @@ import { AreaCurve } from "@/components/charts/bento";
 import { ColumnsToggle } from "@/components/charts/columns-toggle";
 import { CardHead, RoundLink, SplitFigure } from "@/components/intelligence/bento-card";
 import { ProvenanceMix, TrackedValue } from "@/components/intelligence/provenance";
-import { HEALTH_BAND_LABEL, RiskBadge } from "@/components/intelligence/score";
+import { DerivedNote, HEALTH_BAND_LABEL, RiskBadge } from "@/components/intelligence/score";
 import { RelativeTime } from "@/components/ui/relative-time";
 
 /* ---------------------------------------------------------------------------
@@ -148,6 +148,7 @@ export function HealthGreenCard({ profile }: { profile: InfluencerProfile }) {
             </span>
             <span>{profile.benchmarks ? `${ordinal(profile.benchmarks.metrics[0]?.percentile ?? 0)} pct.` : "no cohort"}</span>
           </div>
+          <DerivedNote className="mt-4 text-ink/70" />
         </div>
       </div>
     </Bento>
@@ -178,6 +179,17 @@ export function EngagementSmallCard({ profile }: { profile: InfluencerProfile })
             className="mt-1"
             valueClassName="text-stat-lg font-bold leading-none text-ink"
           />
+          {/* The API's own figure, beside the one we computed from it, so the
+              derived percentage never stands alone. */}
+          <p className="mt-1.5 text-xs text-ink-subtle">
+            Median views per upload, as reported by the platform:{" "}
+            <span className="font-num text-ink-muted">
+              {profile.glance.medianViews === null
+                ? NO_VALUE
+                : formatCompact(profile.glance.medianViews)}
+            </span>
+          </p>
+          <DerivedNote className="mt-1" />
         </div>
         <Badge tone="neutral">derived</Badge>
       </div>
@@ -436,6 +448,7 @@ export function ConfidenceCard({ profile }: { profile: InfluencerProfile }) {
             {confidence.band}
           </Badge>
         </div>
+        <DerivedNote className="mt-2" />
         <div className="mt-5 rounded-lg bg-sunken p-4">
           <div className="flex items-start justify-between gap-3">
             <div>

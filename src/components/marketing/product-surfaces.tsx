@@ -422,12 +422,12 @@ export function CreatorDossier({ live }: { live?: LiveDossier | null }) {
     ? live.profile.topContent.slice(0, 3).map((item) => [
         item.title,
         item.views === null ? "—" : formatCompact(item.views),
-        item.performanceIndex === null ? "—" : `${item.performanceIndex.toFixed(1)}×`,
+        item.likes === null ? "—" : formatCompact(item.likes),
       ] as const)
     : ([
-        ["Thermals after 200 hours: the honest numbers", "412.8K", "1.9×"],
-        ["What the spec sheet does not tell you", "298.1K", "1.3×"],
-        ["Six months with the workstation nobody reviewed", "241.6K", "1.1×"],
+        ["Thermals after 200 hours: the honest numbers", "412.8K", "18.4K"],
+        ["What the spec sheet does not tell you", "298.1K", "11.2K"],
+        ["Six months with the workstation nobody reviewed", "241.6K", "9.7K"],
       ] as const);
 
   return (
@@ -525,17 +525,16 @@ export function CreatorDossier({ live }: { live?: LiveDossier | null }) {
       <div className="px-5 py-4">
         <p className="label-caps-sm text-ink-subtle">Content performance</p>
         <ul className="mt-2 divide-y divide-rule">
-          {content.map(([title, views, index]) => (
+          {content.map(([title, views, likes]) => (
             <li key={title} className="flex items-center gap-3 py-2">
               <span className="min-w-0 flex-1 truncate text-base text-ink">{title}</span>
               <span className="shrink-0 font-num text-sm text-ink-muted">{views}</span>
-              <span className="w-12 shrink-0 text-right font-num text-sm text-ink">{index}</span>
+              <span className="w-14 shrink-0 text-right font-num text-sm text-ink">{likes}</span>
             </li>
           ))}
         </ul>
         <p className="mt-2 text-sm text-ink-subtle">
-          Each post measured against this creator&apos;s own median, not against other
-          creators.
+          Views and likes exactly as the platform&apos;s API reported them.
         </p>
       </div>
     </SurfaceFrame>
