@@ -28,6 +28,7 @@ import {
   Tr,
 } from "@/components/ui/table";
 import { ConfidenceMeter } from "@/components/intelligence/provenance";
+import { DerivedNote } from "@/components/intelligence/score";
 import { RiskBadge, RiskDot, ScorePill } from "@/components/intelligence/score";
 import { RelativeTime } from "@/components/ui/relative-time";
 
@@ -244,6 +245,13 @@ export function ResultTable({
           </Tbody>
         </Table>
       </TableWrap>
+
+      {/* Followers and last-active come from the platform; health, engagement
+          and confidence are ours, and the table has to say so where it is
+          read rather than only in a help page. */}
+      <DerivedNote className="mt-2 hidden lg:block">
+        Health, engagement and confidence are calculated by SENSO. Not YouTube metrics.
+      </DerivedNote>
 
       {/* Below lg the same records read as cards — and the hierarchy changes
           with the shape, rather than the desktop columns being stacked. On a

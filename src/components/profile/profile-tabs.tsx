@@ -277,7 +277,7 @@ export function ProfileTabs({
           <CardHeader>
             <CardTitle>Top performing content</CardTitle>
             <span className="text-sm text-ink-muted">
-              Performance index is views as a multiple of this creator&apos;s own median
+              Views, likes and comments as the platform reported them
             </span>
           </CardHeader>
           {profile.topContent.length === 0 ? (
@@ -546,7 +546,6 @@ function ContentTable({ items }: { items: InfluencerProfile["topContent"] }) {
             <Th numeric>Likes</Th>
             <Th numeric>Comments</Th>
             <Th numeric>Engagement</Th>
-            <Th numeric>Index</Th>
           </Tr>
         </Thead>
         <Tbody>
@@ -575,21 +574,6 @@ function ContentTable({ items }: { items: InfluencerProfile["topContent"] }) {
               <Td numeric>{formatCompact(item.likes)}</Td>
               <Td numeric>{formatCompact(item.comments)}</Td>
               <Td numeric>{formatPercent(item.engagementRate)}</Td>
-              <Td numeric>
-                <span
-                  className={
-                    item.performanceIndex === null
-                      ? "text-ink-subtle"
-                      : item.performanceIndex >= 1.5
-                        ? "text-positive"
-                        : item.performanceIndex < 0.5
-                          ? "text-caution"
-                          : "text-ink"
-                  }
-                >
-                  {item.performanceIndex === null ? NO_VALUE : `${item.performanceIndex.toFixed(2)}×`}
-                </span>
-              </Td>
             </Tr>
           ))}
         </Tbody>

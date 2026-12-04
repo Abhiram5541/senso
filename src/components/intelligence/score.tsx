@@ -55,9 +55,16 @@ function componentTone(value: number, tone: ScoreTone, invert: boolean): string 
 export function DerivedNote({
   tone = "light",
   className,
+  children,
 }: {
   tone?: ScoreTone;
   className?: string;
+  /**
+   * Replaces the default sentence where a surface shows several derived
+   * figures at once and naming them is clearer than repeating the line under
+   * each. The claim must stay the same: calculated by SENSO, not YouTube.
+   */
+  children?: React.ReactNode;
 }) {
   return (
     <p
@@ -67,7 +74,7 @@ export function DerivedNote({
         className,
       )}
     >
-      Calculated independently by SENSO. Not a YouTube metric.
+      {children ?? "Calculated independently by SENSO. Not a YouTube metric."}
     </p>
   );
 }

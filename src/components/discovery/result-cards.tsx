@@ -10,7 +10,7 @@ import { formatCompact, formatPercent } from "@/lib/format";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { RiskDot, ScorePill } from "@/components/intelligence/score";
+import { DerivedNote, RiskDot, ScorePill } from "@/components/intelligence/score";
 import { LastActive } from "./result-table";
 
 /* ---------------------------------------------------------------------------
@@ -113,6 +113,12 @@ export function ResultCards({
                 <dt className="mt-0.5 text-xs text-ink-subtle">Confidence</dt>
               </div>
             </dl>
+            {/* Followers is the platform's own figure; health, engagement and
+                confidence are ours. The card has to say which is which. */}
+            <DerivedNote className="mt-1.5">
+              Health, engagement and confidence are calculated by SENSO. Not YouTube
+              metrics.
+            </DerivedNote>
 
             {(reasons?.[item.id]?.length ?? 0) > 0 && (
               // Why this creator is on the list, in the buyer's own terms.
